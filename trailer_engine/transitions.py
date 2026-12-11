@@ -128,6 +128,7 @@ class LumaFlood(Transition):
     glow: float = 0.8
     invert: bool = False
     blur: float = 0.012     # размытие матта (доля ширины кадра)
+    tail: float = 0.45      # последняя доля перехода: тёмные «остатки» A растворяются целиком
     ease: str = "in_out_sine"
 
     def blend(self, a, b, p, ctx):
@@ -141,6 +142,8 @@ class LumaFlood(Transition):
             lum = 1 - lum
         th = 1.0 - p * (1.0 + 2 * self.soft) + self.soft
         m = smoothstep(th - self.soft, th + self.soft, lum)
+        if self.tail > 0:   # без этого самые тёмные места (силуэт) висят «призраком» до конца
+            m = np.maximum(m, smoothstep(1.0 - self.tail, 1.0, p))
         m = cv2.resize(m.astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)[..., None]
         aa = bloom(a, self.glow * math.sin(math.pi * min(p * 1.6, 1.0))) if self.glow else a
         out = aa + (b - aa) * m
