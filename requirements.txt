@@ -1,0 +1,6 @@
+# Движок трейлера (Python 3.10+). Также нужен ffmpeg/ffprobe в PATH (проверено на 6.1).
+numpy>=1.26
+opencv-python-headless>=4.9
+scipy>=1.11
+soundfile>=0.12
+Pillow>=10.0

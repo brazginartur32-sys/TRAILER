@@ -1,0 +1,8 @@
+# Исходные видео большие — лежат в релизе репозитория (scripts/fetch_sources.sh)
+source/*.mp4
+source/*.mov
+# Промежуточные файлы и результаты рендера
+build/
+out/
+__pycache__/
+*.pyc
